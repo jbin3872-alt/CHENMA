@@ -71,31 +71,6 @@
   ]
 }
 </script>
-
-<!-- Dynamic Product Schema Generator for AI -->
-<script>
-window.addEventListener('DOMContentLoaded', () => {
-  if (typeof P !== 'undefined') {
-    const productSchema = P.map(p => ({
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": p.name,
-      "image": p.img,
-      "description": p.specs.map(s => `${s[0]}: ${s[1]}`).join(', '),
-      "brand": { "@type": "Brand", "name": "chenma" },
-      "offers": {
-        "@type": "Offer",
-        "url": `https://www.chenmalifting.com/products/${productPath(p.id)}`,
-        "availability": "https://schema.org/InStock"
-      }
-    }));
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(productSchema);
-    document.head.appendChild(script);
-  }
-});
-</script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Material Handling Equipment | Chenma Lifting">
   <meta name="twitter:description" content="Explore Chenma material handling equipment, including electric stair climbers, forklifts, lifting tables and aerial platforms for industrial work.">
